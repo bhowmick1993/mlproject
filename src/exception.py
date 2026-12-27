@@ -24,5 +24,6 @@ if __name__ == "__main__":
     try:
         a = 10/0
     except Exception as e:
-        logging.info("Divide by zero error")
-        raise CustomException(e, sys)
+        custom_exception = CustomException(e, sys)
+        logging.error(custom_exception)
+        raise custom_exception
